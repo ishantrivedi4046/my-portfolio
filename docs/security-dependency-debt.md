@@ -78,3 +78,14 @@ including four workflow recommendations; GitHub had no open secret alerts.
   was retained. The complete automated interaction suite passed locally and in CI.
 
 Historical/master results are retained, never dismissed to make develop look clean.
+
+## Rejected major update proposals
+
+Dependabot rebased PR #18 to TypeScript 7.0.2 after remediation; its Vercel
+preview `dpl_2gUyDJZNgSREezGLSkggn4kG8YvH` failed during installation because
+Next.js lint tooling requires TypeScript below 6.1. This was not a develop failure.
+PR #15 proposes ESLint 10, which the current React/import/accessibility plugin
+peer ranges do not support. Both proposals were rejected without changing the
+patched develop versions. CI now explicitly validates the complete peer tree:
+a successful install/build with peer warnings is insufficient. Dependabot and
+security advisory monitoring remain enabled; no versions or alerts are ignored.
