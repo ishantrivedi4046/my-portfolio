@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import Modal from "react-modal";
 
 interface ModalProps {
@@ -6,6 +6,7 @@ interface ModalProps {
   closeModal: () => void;
   children: ReactNode;
   style?: Modal.Styles | undefined;
+  label?: string;
 }
 
 const ModalComponent: React.FC<ModalProps> = ({
@@ -13,7 +14,13 @@ const ModalComponent: React.FC<ModalProps> = ({
   closeModal,
   children,
   style,
+  label = "Project details",
 }) => {
+  // Hide background content from assistive technology while keeping the portal accessible.
+  useEffect(() => {
+    Modal.setAppElement("#portfolio-content");
+  }, []);
+
   const customStyles = {
     content: {
       top: "50%",
@@ -31,7 +38,7 @@ const ModalComponent: React.FC<ModalProps> = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onRequestClose={closeModal} style={customStyles}>
+    <Modal contentLabel={label} isOpen={isOpen} onRequestClose={closeModal} style={customStyles}>
       {children}
     </Modal>
   );

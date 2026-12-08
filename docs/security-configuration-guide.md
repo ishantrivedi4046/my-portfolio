@@ -2,8 +2,7 @@
 
 This explains why each part of the security setup exists. Workflow comments sit
 beside the settings; this guide covers the command flags and JSON fields that
-cannot carry inline comments. Current rollout: **report findings on develop,
-enforce severity on master**. GitHub defaults new PRs to develop; Vercel
+cannot carry inline comments. Current policy: **enforce every actionable security severity on develop and master**. GitHub defaults new PRs to develop; Vercel
 production remains explicitly tied to master. No source/dependency baseline loader
 exists and nothing is automatically fixed.
 
@@ -14,9 +13,7 @@ feature or dependency branch → develop → master → Vercel production
 ```
 
 - Every PR into develop/master and every push to those branches is scanned.
-- On develop, source/dependency findings remain visible and do not fail the check.
-  A green reporting check means scanning worked, not that the application is safe.
-- On master and PRs targeting master, high/critical source/dependency findings fail.
+- On develop/master and PRs targeting either, all actionable source/dependency severities fail.
   Existing findings therefore prevent production promotion until remediated.
 - Secrets, dangerous workflows, invalid scan output, unavailable authentication,
   unresolved dependencies, report-publication failures and broken builds remain
@@ -55,14 +52,14 @@ package/version/advisory identities rather than assuming counts must match.
 | Setting | Why it is needed |
 | --- | --- |
 | `pull_request.branches` | Covers the integration and production review paths |
-| `pull_request.types: edited` | Reruns policy when a PR target changes, so develop reporting cannot carry over into master enforcement |
+| `pull_request.types: edited` | Reruns policy when a PR target changes, so target edits always receive current checks |
 | `push.branches` | Scans the real branch state after a merge |
 | Daily `schedule` | Rechecks existing develop code/dependencies against newer rules/advisories |
 | `workflow_dispatch` | Supports recovery and manual full develop scans |
 | `contents: read` | Allows checkout without permitting repository changes |
 | `security-events: write` | Used only by the isolated reporting job to publish GitHub Security results |
 | `permissions: {}` | The promotion guard only needs event metadata, so receives no repository permissions |
-| `FINDING_POLICY` | Uses the PR target, or the scanned branch for push/manual events; develop reports and master enforces |
+| `FINDING_POLICY` | Fixed to enforce on both protected branches; the CLI rejects report-only mode |
 | `concurrency.group` | Separates each PR from branch/manual scans |
 | `cancel-in-progress` | Cancels obsolete PR runs while preserving branch evidence |
 | Job timeouts | Bounds failed or stuck runner usage |
@@ -71,7 +68,7 @@ package/version/advisory identities rather than assuming counts must match.
 | Full Action commit SHA | Prevents a moved version tag from silently changing the Action's code |
 | `fetch-depth: 0` | Makes merge-base and reachable historical commits available to Gitleaks |
 | `persist-credentials: false` | Removes reusable checkout credentials before tools run |
-| Node 22 | Matches application validation without requiring a framework migration |
+| Node 22 | Application runtime, aligned with the upgraded framework and Vercel |
 | Node 24 | Runs the dependency-free TypeScript security tooling directly |
 | `package-manager-cache: false` | Avoids implicit cache sharing between PR/branch trust contexts |
 | Run ID and attempt in artifact names | Prevents confusing reports from different runs or retries |
@@ -98,7 +95,6 @@ package/version/advisory identities rather than assuming counts must match.
 | `SEMGREP_BRANCH` | Associates results with the actual feature/develop/master branch |
 | `--code` / `--supply-chain` | Selects the intended Semgrep product for each matrix job |
 | `--pro` for Code | Explicitly requests the enabled static cross-file engine; does not enable AI features |
-| `--audit-on push` on develop | Makes platform finding severity informational without downgrading scanner failures |
 | `--no-suppress-errors` | Prevents scanner errors from being treated as clean results |
 | `--disable-nosem` | Prevents source comments from silently bypassing reviewed policy |
 | JSON output | Feeds strict coverage/severity validation in the local policy script |
@@ -120,7 +116,7 @@ package/version/advisory identities rather than assuming counts must match.
 
 | File or field | Meaning |
 | --- | --- |
-| `check-semgrep.ts` | Validates the actual report, prints findings and applies develop report/master enforce behavior |
+| `check-semgrep.ts` | Validates coverage, prints findings and blocks every actionable security severity on both branches |
 | `semgrep-policy.ts` | Reads advisory/security severity and proves real file/lockfile coverage |
 | `check-policy.ts` / `policy.ts` | Apply mandatory workflow controls and reject malformed vendor output |
 | `exception-policy.ts` | Exact-fingerprint, owner, date and maximum-duration validation for workflow false positives |

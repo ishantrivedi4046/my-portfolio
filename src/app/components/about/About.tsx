@@ -13,10 +13,11 @@ const About = () => {
   const handleModalClose = () => setShowModal(false);
   return (
     <>
-      <div onClick={() => setShowModal(true)}>
+      <button type="button" aria-label="About" onClick={() => setShowModal(true)}>
         <AnimatedLinkText title="About" />
-      </div>
+      </button>
       <Modal
+        label="About"
         isOpen={showModal}
         closeModal={handleModalClose}
         style={{
@@ -28,12 +29,14 @@ const About = () => {
         }}
       >
         <div className="w-[35rem] h-[44rem] bg-gray-200 relative overflow-clip">
-          <Image
-            src={close}
-            alt="close icon"
+          <button
+            type="button"
+            aria-label="Close dialog"
             onClick={handleModalClose}
-            className="w-6 h-6 cursor-pointer absolute top-6 right-6 z-10"
-          />
+            className="w-6 h-6 absolute top-6 right-6 z-10"
+          >
+            <Image src={close} alt="" className="w-6 h-6" />
+          </button>
           <Image
             src={myPic}
             alt="Picture of the author"

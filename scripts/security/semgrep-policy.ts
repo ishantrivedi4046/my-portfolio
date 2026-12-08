@@ -33,7 +33,7 @@ const severityOf = (extra: ObjectValue, dependency: boolean): string => {
   const likelihood = textValue(metadata.likelihood).toUpperCase();
   if (impact === 'HIGH' && likelihood === 'HIGH') return 'CRITICAL';
   if ((impact === 'HIGH' && likelihood === 'MEDIUM') || (impact === 'MEDIUM' && likelihood === 'HIGH')) return 'HIGH';
-  if (['LOW', 'MEDIUM', 'HIGH'].includes(impact) && ['LOW', 'MEDIUM', 'HIGH'].includes(likelihood)) return 'MEDIUM';
+  if (['LOW', 'MEDIUM', 'HIGH'].includes(impact) && ['LOW', 'MEDIUM', 'HIGH'].includes(likelihood)) return impact === 'LOW' && likelihood === 'LOW' ? 'LOW' : 'MEDIUM';
   if (severity === 'INFO') return 'LOW';
   if (severity === 'WARNING') return 'MEDIUM';
   // Legacy ERROR without security metadata requires review, rather than an assumed risk rating.
@@ -67,7 +67,8 @@ export const parseSemgrep = (input: unknown, product: Product): SecurityFinding[
     const path = textValue(result.path);
     if (!rule || !path) throw new Error('Finding is missing rule or path');
     const severity = severityOf(extra, isDependency);
-    if (!['HIGH', 'CRITICAL', 'UNKNOWN'].includes(severity)) return [];
+    // Inventory/experimental notes are not security findings; every actionable risk blocks.
+    if (['INVENTORY', 'EXPERIMENT'].includes(severity)) return [];
     const sca = isDependency ? asObject(extra.sca_info) : {};
     // Include version/exposure/severity so reports distinguish newly changed risk.
     const identity = isDependency

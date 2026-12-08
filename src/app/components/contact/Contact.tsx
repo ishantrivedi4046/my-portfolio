@@ -18,10 +18,11 @@ const Contact = () => {
   const handleModalClose = () => setShowModal(false);
   return (
     <>
-      <div onClick={() => setShowModal(true)}>
+      <button type="button" aria-label="Contact" onClick={() => setShowModal(true)}>
         <AnimatedLinkText title="Contact" />
-      </div>
+      </button>
       <Modal
+        label="Contact"
         isOpen={showModal}
         closeModal={handleModalClose}
         style={{
@@ -33,12 +34,14 @@ const Contact = () => {
         }}
       >
         <div className="w-[35rem] h-[44rem] bg-gray-200 flex flex-col items-center justify-center overflow-clip relative">
-          <Image
-            src={close}
-            alt="close icon"
+          <button
+            type="button"
+            aria-label="Close dialog"
             onClick={handleModalClose}
-            className="w-6 h-6 cursor-pointer absolute top-6 right-6 z-10"
-          />
+            className="w-6 h-6 absolute top-6 right-6 z-10"
+          >
+            <Image src={close} alt="" className="w-6 h-6" />
+          </button>
           <div className=" flex items-center flex-col h-[40%]">
             <div className="w-[8rem] h-[8rem] overflow-clip rounded-full border-2 border-solid border-gray-300">
               <Image src={myPic} alt="my avatar" />

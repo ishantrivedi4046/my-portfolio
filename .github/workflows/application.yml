@@ -47,6 +47,14 @@ jobs:
       - name: Type-check isolated security tooling
         run: npx --no-install tsc --project scripts/security/tsconfig.json
       # Existing React lint rules still apply to dependency and infrastructure PRs.
+      # Include development tooling and block every known vulnerability severity.
+      - name: Audit all dependency severities
+        run: npm run audit:security
+      # Type generation validates App Router slots independently from compilation.
+      - run: npm run typecheck
       - run: npm run lint
       # Compilation catches dependency incompatibilities that scanners cannot detect.
       - run: npm run build
+      # Major dependency changes must preserve real desktop/mobile interactions.
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:browser

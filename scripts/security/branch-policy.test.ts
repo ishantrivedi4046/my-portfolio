@@ -35,3 +35,13 @@ test('changing a PR target reruns all target-dependent policies', () => {
     assert.match(prBlock, /types: \[[^\]]*\bedited\b[^\]]*\]/, `${file} must rerun on target edits`);
   }
 });
+
+test('protected branch workflows cannot downgrade findings or omit dependency auditing', () => {
+  const security = readFileSync('.github/workflows/security.yml', 'utf8');
+  assert.match(security, /FINDING_POLICY: enforce/);
+  assert.doesNotMatch(security, /--audit-on/);
+  assert.match(security, /environment: security-scanning/);
+  const application = readFileSync('.github/workflows/application.yml', 'utf8');
+  assert.match(application, /run: npm run audit:security/);
+  assert.match(application, /run: npm run typecheck/);
+});

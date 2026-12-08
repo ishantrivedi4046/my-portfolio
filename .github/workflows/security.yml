@@ -5,7 +5,7 @@ name: Security
 on:
   pull_request:
     branches: [develop, master]
-    # Re-evaluate the policy when the PR target changes; develop → master must turn strict.
+    # Re-evaluate the policy when the PR target changes; both protected branches must receive current checks.
     types: [opened, synchronize, reopened, edited, ready_for_review]
   push:
     branches: [develop, master]
@@ -19,10 +19,9 @@ on:
 permissions:
   contents: read
 
-# Bootstrap on develop exposes the complete backlog without accepting/suppressing it.
-# PRs targeting master and scans of master retain strict high/critical enforcement.
+# Every actionable severity blocks both branches; no report-only rollout remains.
 env:
-  FINDING_POLICY: ${{ (github.base_ref || github.ref_name) == 'develop' && 'report' || 'enforce' }}
+  FINDING_POLICY: enforce
 
 concurrency:
   # New PR commits replace stale scans. Scheduled/branch scans are not canceled.
@@ -35,6 +34,8 @@ jobs:
     name: security-${{ matrix.product }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # Bind token-bearing jobs to the dedicated security environment.
+    environment: security-scanning
     strategy:
       # A Code failure must not prevent dependency scanning, or vice versa.
       fail-fast: false
@@ -81,13 +82,8 @@ jobs:
         # Run only the vendor scanner in the Alpine image. Node policy checks stay
         # on the host. No Docker socket or repository write access in the scanner.
         run: |
-          # Audit mode affects finding severity only; scanner errors still fail.
-          # The process event is push to request full scans rather than PR diffs.
-          if [ "$FINDING_POLICY" = report ]; then
-            set -- --audit-on push
-          else
-            set --
-          fi
+          # Request full scans instead of PR diffs; never downgrade finding exits.
+          set --
           # Explicitly request the account-enabled static cross-file engine for Code.
           # This is Pro static analysis, not the separate AI/Multimodal features.
           if [ "$SCAN_ARGUMENT" = --code ]; then
@@ -137,9 +133,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      # The SARIF upload action reads repository metadata without a checkout.
       contents: read
-      # This permission is confined to this no-checkout, data-only publishing job.
-      security-events: write
+      # Confine security-event writes to this no-checkout, data-only publisher.
+      security-events: write # Publish validated SARIF to GitHub Code scanning.
     strategy:
       fail-fast: false
       matrix:
@@ -172,7 +169,7 @@ jobs:
           PY
       - name: Publish findings to GitHub Security
         # This uses the SARIF uploader only; it does not add the CodeQL scanner.
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/results.sarif
           category: ${{ matrix.product }}

@@ -28,7 +28,7 @@ const CoverFlowSlider: React.FC<CoverFlowSliderProps> = ({ items }) => {
         grabCursor={true}
         centeredSlides={true}
         slidesPerView={"auto"}
-        pagination={true}
+        pagination={{ clickable: true }}
         coverflowEffect={{ rotate: 65 }}
         modules={[EffectCoverflow, Pagination]}
         onActiveIndexChange={(s) => setActiveSlide(s?.activeIndex)}

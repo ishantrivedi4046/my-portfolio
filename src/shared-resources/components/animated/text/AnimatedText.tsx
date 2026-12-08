@@ -32,8 +32,9 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
       }, options);
 
       observer.observe($observeSection);
+      return () => observer.disconnect();
     }
-  }, []);
+  }, [observeElementId]);
   return <>{textNode}</>;
 };
 
