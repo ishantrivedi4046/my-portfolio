@@ -55,7 +55,7 @@ develop → master flow; PR target changes automatically rerun the relevant chec
 
 ## Validation
 
-Use Node 22.13+ (22.x) or Node 24. Install with `npm ci`, then run:
+Use Node 22.18+ (22.x) or Node 24. Install with `npm ci`, then run:
 
 ```sh
 npm run audit:security

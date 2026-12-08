@@ -58,5 +58,5 @@ commands:
     when: before-deploy
     idempotent: true
     run_once: false
-    note: Use Node 22.13+ (22.x) or Node 24; confirm Vercel runtime and preview before production promotion.
+    note: Use Node 22.18+ (22.x) or Node 24; confirm Vercel runtime and preview before production promotion.
 ```
