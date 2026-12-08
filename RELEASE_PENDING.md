@@ -38,7 +38,7 @@ scheduled_tasks:
     note: Config on default develop targets develop. npm runs Monday 04:00 IST and Actions Monday 04:30 IST. Native advisory monitoring/security updates are continuous.
 ```
 
-## Clean security base — my-portfolio (PR pending)
+## Clean security base — my-portfolio (PR #23)
 
 Production promotion remains deferred. The patched application must be promoted
 through develop → master later; do not redeploy the old vulnerable application as a rollback.
@@ -46,7 +46,7 @@ through develop → master later; do not redeploy the old vulnerable application
 ```yaml
 feature: clean-security-base
 repo: my-portfolio
-pr: pending
+pr: https://github.com/ishantrivedi4046/my-portfolio/pull/23
 secrets:
   - key: SEMGREP_APP_TOKEN
     action: verify-exists
@@ -58,5 +58,5 @@ commands:
     when: before-deploy
     idempotent: true
     run_once: false
-    note: Use Node 22.18+ (22.x) or Node 24; confirm Vercel runtime and preview before production promotion.
+    note: CI validates Node 22; verified Vercel preview uses Node 24 via package engines (project default 26 is overridden). Confirm this runtime and preview before production promotion.
 ```

@@ -1,7 +1,7 @@
 # Graph Report - my-portfolio  (2026-12-09)
 
 ## Corpus Check
-- 59 files · ~17,668 words
+- 59 files · ~17,754 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: .scss 7, (none) 3, .toml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4f75c782`
+- Built from commit: `55685896`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -100,7 +100,7 @@ Nodes (47): concurrency, cancel-in-progress, group, env, FINDING_POLICY, argumen
 
 ### Community 8 - "Release Pending"
 Cohesion: 0.50
-Nodes (3): Clean security base — my-portfolio (PR pending), GitHub security scanning — my-portfolio (PR #5), Release Pending
+Nodes (3): Clean security base — my-portfolio (PR #23), GitHub security scanning — my-portfolio (PR #5), Release Pending
 
 ### Community 13 - "application.yml"
 Cohesion: 0.07

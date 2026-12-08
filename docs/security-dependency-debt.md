@@ -65,7 +65,16 @@ including four workflow recommendations; GitHub had no open secret alerts.
   no known npm advisory remains. Upgrade when those plugins support ESLint 10.
 - All four workflow recommendations fixed: dedicated scanning environment,
   documented publisher permissions and promotion-workflow concurrency.
-- Authenticated Semgrep, final GitHub results and merged-preview evidence are
-  recorded after final CI; this local audit alone does not establish completion.
+- Authenticated PR #23 verification on head `5568589`: [Security run](https://github.com/ishantrivedi4046/my-portfolio/actions/runs/48151721822)
+  accepted zero-result Code, Supply Chain and zizmor SARIF analyses; Code scanned
+  94 targets with TypeScript cross-file analysis. Root npm lockfile resolution passed.
+- [Application validation](https://github.com/ishantrivedi4046/my-portfolio/actions/runs/48151721673)
+  passed audit, lint, both type checks, build and applicable desktop/mobile browser tests.
+- The signed-in Vercel dashboard verified Preview Ready for the same head and
+  Node 24 selected by package engines over the project default Node 26. CI validates Node 22.
+  Production remains master at `3a11c4e`; promotion is deferred.
+- Protected preview rendering, keyboard dialog dismissal and responsive layout were
+  checked in Safari. Unauthenticated remote Playwright reaches Vercel login; protection
+  was retained. The complete automated interaction suite passed locally and in CI.
 
 Historical/master results are retained, never dismissed to make develop look clean.
