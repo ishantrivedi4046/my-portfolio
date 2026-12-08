@@ -43,6 +43,9 @@ jobs:
           package-manager-cache: false
       # Install exactly the committed lockfile; fail if it disagrees with package.json.
       - run: npm ci
+      # npm can install with peer warnings; reject unsupported package combinations explicitly.
+      - name: Validate dependency peer relationships
+        run: npm ls --all --omit=optional
       # Security scripts have their own Node-oriented TypeScript configuration.
       - name: Type-check isolated security tooling
         run: npx --no-install tsc --project scripts/security/tsconfig.json
