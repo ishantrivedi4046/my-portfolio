@@ -59,7 +59,7 @@ export const evaluateFindings = (findings: Finding[], exceptions: Exception[]): 
     const fingerprint = fingerprintFinding(finding);
     const mandatory = MANDATORY_AUDITS.has(finding.audit);
     // Unknown risk requires review. An exception may never waive a mandatory audit.
-    const blocking = mandatory || ['High', 'Critical', 'Unknown'].includes(finding.severity);
+    const blocking = mandatory || ['Low', 'Medium', 'High', 'Critical', 'Unknown'].includes(finding.severity);
     if (!blocking || (!mandatory && allowed.has(fingerprint))) return [];
     return [`${finding.path}: ${finding.audit} (${finding.severity}) fingerprint=${fingerprint}`];
   });

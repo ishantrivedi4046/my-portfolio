@@ -4,8 +4,7 @@ Owner: `ishantrivedi4046`. The GitHub default/PR integration branch is `develop`
 Production uses the existing Vercel Git integration from `master`. Changes flow through feature/dependency branch → `develop` → `master`.
 Scanning does not independently delay Vercel after a protected master merge.
 
-Current rollout: source/dependency findings are informational on develop and strict
-on master. No source/dependency baseline or bypass is supported. See the
+Current policy: all actionable security severities block develop and master. No source/dependency baseline or bypass is supported. See the
 [configuration field guide](security-configuration-guide.md) for the purpose of
 each setting/flag and direct GitHub report links.
 
@@ -13,11 +12,11 @@ each setting/flag and direct GitHub report links.
 
 | Check | Coverage | Failure policy |
 | --- | --- | --- |
-| `security-code` | Full Semgrep Code scans on every event, including docs-only PRs | Findings report on develop; high/critical/unknown findings block master. Scanner errors block both |
-| `security-dependencies` | Full Semgrep Supply Chain scan, including unchanged npm lockfiles | Findings report on develop; high/critical advisories block master. Coverage errors block both; unknown reachability does not exempt |
+| `security-code` | Full Semgrep Code scans on every event, including docs-only PRs | Low/medium/high/critical/unknown security findings block both branches. Scanner errors block both |
+| `security-dependencies` | Full Semgrep Supply Chain scan, including unchanged npm lockfiles | All advisory severities block both branches. Coverage errors block both; unknown reachability does not exempt |
 | `security-secrets` | Gitleaks CLI; every PR commit plus current tracked files, full available Git history otherwise | Every detected secret; no inline ignore comments or global exclusions |
-| `security-workflows` | zizmor across workflow/Action definitions and dependency-free policy checks | High/unknown findings; mandatory immutable references, minimal permissions, no persistent checkout credentials |
-| `application-validation` | Locked npm install, lint, Next.js production build | Any command fails |
+| `security-workflows` | zizmor across workflow/Action definitions and dependency-free policy checks | Low/medium/high/critical/unknown findings; mandatory immutable references, minimal permissions, no persistent checkout credentials |
+| `application-validation` | Locked npm install, full npm audit, application/tooling type checks, lint, production build | Any command fails |
 
 Security runs on PRs into develop/master, pushes to both branches, daily on the
 default branch at **03:00 UTC / 08:30 IST**,
@@ -48,11 +47,11 @@ Security → Run workflow; restore schedules and investigate quota/token failure
 4. Generate an **Agent (CI)** token and save it only as the repository Actions
    secret `SEMGREP_APP_TOKEN`. The token is never available to the install/build
    job or policy-script steps. No repository scripts execute in the scanner step.
-5. Merge the infrastructure PR into develop after the reporting-mode checks pass.
-   Source/dependency findings remain visible without blocking develop. Scan errors,
-   missing authentication, secrets, workflow security, failed reporting and build
-   failures still block. Keep the workflow exception array empty; no initial baseline
-   or risk acceptance is required to install reporting on develop.
+5. Merge only after all security/application/report checks pass. All actionable
+   security severities block both protected branches; informational inventory notes
+   remain visible. Missing authentication, incomplete coverage, failed reporting
+   and build failures also block. Keep the workflow exception array empty.
+   The token-bearing scanner matrix uses the `security-scanning` environment.
 6. Require the five scan/application checks and all three `security-reporting-*`
    checks on develop and master. Master additionally requires `promotion-policy`,
    which permits only a same-repository develop → master PR. Require up-to-date
@@ -64,7 +63,7 @@ Security → Run workflow; restore schedules and investigate quota/token failure
 7. Review findings in GitHub, remediate through develop, then promote develop to
    master only when strict checks pass. Verify Vercel deploys that master commit.
    Default-branch schedules run on develop, so no production promotion is needed
-   merely to activate monitoring while existing serious findings remain. No Vercel
+   to activate monitoring. No Vercel
    token or replacement deployment workflow is needed; production branch master
    was verified in the Vercel dashboard after the GitHub default-branch change.
 
@@ -101,7 +100,7 @@ Full history means fetched, reachable branch/tag history, not deleted or unreach
 GitHub objects or external forks.
 
 Source/dependency findings have no baseline loader and cannot be waived.
-The workflow exception store remains empty during this report-first rollout. Add only exact fingerprints printed by the
+The workflow exception store remains empty after remediation. Add only exact fingerprints printed by the
 policy checks, with `owner`, a specific `reason` including remediation tracking,
 and real UTC `created` / `expires` dates. Maximum duration for any future reviewed workflow false-positive exception: 30 days. Expired,
 future-created, duplicate or malformed entries fail the check. Do not renew an

@@ -1,3 +1,4 @@
+import type { ImageProps } from "next/image";
 import adonisjs from "../../../public/adonis.svg";
 import electronjs from "../../../public/electronjs.svg";
 import figma from "../../../public/figma.svg";
@@ -14,7 +15,7 @@ import scss from "../../../public/scss.svg";
 import tailwindcss from "../../../public/tailwindcss-icon.svg";
 import typescript from "../../../public/typescript-icon.svg";
 
-export const EXPERTISE_ROW_ONE: Array<{ image: any; alt: string }> = [
+export const EXPERTISE_ROW_ONE: Array<{ image: ImageProps["src"]; alt: string }> = [
   { image: nextjs, alt: "Next.js" },
   { image: reactjs, alt: "React.js" },
   { image: reactNative, alt: "React Native" },
@@ -25,7 +26,7 @@ export const EXPERTISE_ROW_ONE: Array<{ image: any; alt: string }> = [
   { image: redux, alt: "Redux" },
 ];
 
-export const EXPERTISE_ROW_TWO: Array<{ image: any; alt: string }> = [
+export const EXPERTISE_ROW_TWO: Array<{ image: ImageProps["src"]; alt: string }> = [
   { image: adonisjs, alt: "Adonis.js" },
   { image: javascript, alt: "Javascript" },
   { image: html, alt: "HTML" },

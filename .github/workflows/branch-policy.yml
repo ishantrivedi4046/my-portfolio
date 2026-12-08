@@ -11,6 +11,11 @@ on:
 # The guard reads event metadata and needs no source checkout, secrets, or write token.
 permissions: {}
 
+# A newer edit supersedes stale metadata checks for the same pull request.
+concurrency:
+  group: promotion-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   promotion:
     # This name is required only by the master ruleset, not by the develop ruleset.

@@ -37,3 +37,26 @@ scheduled_tasks:
     idempotent_per_date: true
     note: Config on default develop targets develop. npm runs Monday 04:00 IST and Actions Monday 04:30 IST. Native advisory monitoring/security updates are continuous.
 ```
+
+## Clean security base — my-portfolio (PR #23)
+
+Production promotion remains deferred. The patched application must be promoted
+through develop → master later; do not redeploy the old vulnerable application as a rollback.
+
+```yaml
+feature: clean-security-base
+repo: my-portfolio
+pr: https://github.com/ishantrivedi4046/my-portfolio/pull/23
+secrets:
+  - key: SEMGREP_APP_TOKEN
+    action: verify-exists
+    env: github-actions-security-scanning
+    is_secret: true
+    note: Existing repository secret remains available only to the scanner steps; verify the security-scanning environment exists. No new credential is needed.
+commands:
+  - run: npm ci
+    when: before-deploy
+    idempotent: true
+    run_once: false
+    note: CI validates Node 22; verified Vercel preview uses Node 24 via package engines (project default 26 is overridden). Confirm this runtime and preview before production promotion.
+```

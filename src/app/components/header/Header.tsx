@@ -1,6 +1,5 @@
 "use client";
 import AnimatedLink from "@/shared-resources/components/animated/link/AnimatedLink";
-import { uniqueId } from "lodash";
 import { useEffect } from "react";
 import About from "../about/About";
 import Contact from "../contact/Contact";
@@ -28,6 +27,7 @@ const Header = () => {
       }, options);
 
       observer.observe($observeSection);
+      return () => observer.disconnect();
     }
   }, []);
 
@@ -39,7 +39,7 @@ const Header = () => {
       <div className="sm:w-[60%] w-[75%] border-b border-b-gray-300 flex justify-center">
         <div className="h-full items-center gap-8 font-medium none sm:flex hidden">
           {NAVIGATION_ITEMS.map((props) => (
-            <AnimatedLink {...props} key={uniqueId()} />
+            <AnimatedLink {...props} key={props.href} />
           ))}
           <About />
           <Contact />

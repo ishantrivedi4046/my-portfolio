@@ -37,3 +37,10 @@ test('unknown severity blocks and malformed scanner output is rejected', () => {
   }
   assert.deepEqual(parseFindings([]), []);
 });
+
+test('low and medium workflow risks block, while informational notes remain visible', () => {
+  for (const severity of ['Low', 'Medium', 'High', 'Critical', 'Unknown']) {
+    assert.equal(evaluateFindings([{ ...FINDING, severity }], []).length, 1);
+  }
+  assert.deepEqual(evaluateFindings([{ ...FINDING, severity: 'Informational' }], []), []);
+});
