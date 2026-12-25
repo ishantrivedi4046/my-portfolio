@@ -1,9 +1,9 @@
 import Image from "next/image";
 import emotagCommit from "../../../public/emotagCommits.png";
-import portfolioWeb from "../../../public/portfolioWeb.png";
-import roveImage from "../../../public/rove.png";
-import roveBanner from "../../../public/roveBanner.png";
-import rumeImage from "../../../public/rume.png";
+import portfolioWeb from "../../../public/portfolioWeb.webp";
+import roveImage from "../../../public/rove.webp";
+import roveBanner from "../../../public/roveBanner.webp";
+import rumeImage from "../../../public/rume.webp";
 import { CoverFlowSlideType } from "./swiper/cover-flow-slider/types";
 
 export const PROJECTS: CoverFlowSlideType[] = [
