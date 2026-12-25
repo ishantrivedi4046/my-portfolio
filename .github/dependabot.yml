@@ -21,6 +21,17 @@ updates:
       development-minor-patch:
         dependency-type: development
         update-types: [minor, patch]
+    # Skip major versions that cannot pass yet. Remove a rule once its reason is gone.
+    ignore:
+      # eslint-plugin-react, -import and -jsx-a11y (used by eslint-config-next) stop at ESLint 9.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      # typescript-eslint and eslint-config-next require TypeScript below 6.1.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Types must match the oldest supported Node version; raise with "engines" in package.json.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     labels: [dependencies]
   # Keep pinned Actions up to date through reviewed PRs, not mutable release tags.
   - package-ecosystem: github-actions

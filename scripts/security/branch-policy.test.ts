@@ -36,6 +36,15 @@ test('changing a PR target reruns all target-dependent policies', () => {
   }
 });
 
+test('Dependabot PRs publish their reports while fork PRs stay excluded', () => {
+  // A skipped publisher never reports the required security-reporting checks.
+  const security = readFileSync('.github/workflows/security.yml', 'utf8');
+  const publisher = security.split('\n  publish:\n')[1]?.split('\n    runs-on:')[0];
+  assert.ok(publisher, 'Publisher job must exist');
+  assert.doesNotMatch(publisher, /github\.actor/);
+  assert.match(publisher, /head\.repo\.full_name == github\.repository/);
+});
+
 test('protected branch workflows cannot downgrade findings or omit dependency auditing', () => {
   const security = readFileSync('.github/workflows/security.yml', 'utf8');
   assert.match(security, /FINDING_POLICY: enforce/);
