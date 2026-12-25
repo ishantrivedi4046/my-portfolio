@@ -91,4 +91,4 @@ a successful install/build with peer warnings is insufficient. Dependabot and
 security advisory monitoring remain enabled, and no alerts are ignored.
 
 Since 2026-12-25, `.github/dependabot.yml` skips major version updates of ESLint,
-TypeScript, Tailwind CSS and `@types/node`, because each weekly run proposed them again.
+TypeScript, Tailwind CSS, Sass and `@types/node`, because each weekly run proposed them again.

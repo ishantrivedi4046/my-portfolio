@@ -29,6 +29,9 @@ updates:
       # typescript-eslint and eslint-config-next require TypeScript below 6.1.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Next.js only accepts Sass 1 so far (peer range ^1.3.0), so Sass 2 fails to install.
+      - dependency-name: sass
+        update-types: ['version-update:semver-major']
       # Tailwind 4 needs its own migration: it is not designed to work with Sass, which we use.
       - dependency-name: tailwindcss
         update-types: ['version-update:semver-major']
