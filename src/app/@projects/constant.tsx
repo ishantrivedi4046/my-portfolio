@@ -6,13 +6,16 @@ import roveBanner from "../../../public/roveBanner.webp";
 import rumeImage from "../../../public/rume.webp";
 import { CoverFlowSlideType } from "./swiper/cover-flow-slider/types";
 
+// Moving the videos also means updating the video address in next.config.mjs.
+const VIDEO_BASE_URL =
+  "https://ishan-trivedi-portfolio.s3.us-east-1.amazonaws.com/videos";
+
 export const PROJECTS: CoverFlowSlideType[] = [
   {
     backgroundGradiant: "bg-gradient-project-portfolio",
     summary: <Image src={portfolioWeb} alt="portfolio-web" />,
     details: {
-      videoUrl:
-        "https://ishan-trivedi-portfolio.s3.us-east-1.amazonaws.com/videos/portfolio.webm",
+      videoUrl: `${VIDEO_BASE_URL}/portfolio.webm`,
       title: "Portfolio Website",
       desc: "Loosely designed in Figma and coded in Visual Studio Code by yours truly. Built with Next.js and Tailwind CSS, deployed with Vercel.",
       features: [
@@ -70,8 +73,7 @@ export const PROJECTS: CoverFlowSlideType[] = [
     backgroundGradiant: "bg-gradient-project-rume",
     summary: <Image src={rumeImage} alt="rume-mvp" className="self-baseline" />,
     details: {
-      videoUrl:
-        "https://ishan-trivedi-portfolio.s3.us-east-1.amazonaws.com/videos/rume.webm",
+      videoUrl: `${VIDEO_BASE_URL}/rume.webm`,
       title: "Rume",
       desc: "RUME is a tool that simplifies the networking process between Brands and Influencers by giving each group direct exposure to each other.",
       features: [
@@ -94,8 +96,7 @@ export const PROJECTS: CoverFlowSlideType[] = [
     backgroundGradiant: "bg-gradient-project-npm",
     summary: <Image src={emotagCommit} alt="emotag-commit" />,
     details: {
-      videoUrl:
-        "https://ishan-trivedi-portfolio.s3.amazonaws.com/videos/emotag-commits.mp4",
+      videoUrl: `${VIDEO_BASE_URL}/emotag-commits.mp4`,
       title: "Emotag Commits",
       desc: "A CLI for creating commits with Git Emojis \n Let's celebrate each and every commit with a corresponding emoji!",
       features: [
