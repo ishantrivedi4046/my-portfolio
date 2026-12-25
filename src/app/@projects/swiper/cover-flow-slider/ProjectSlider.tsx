@@ -35,7 +35,7 @@ const CoverFlowSlider: React.FC<CoverFlowSliderProps> = ({ items }) => {
       >
         {items.map((item, idx) => (
           <SwiperSlide key={idx}>
-            <Slide {...item} activeSlide={idx === activeSlide} />
+            <Slide {...item} index={idx} activeSlide={idx === activeSlide} />
           </SwiperSlide>
         ))}
       </Swiper>

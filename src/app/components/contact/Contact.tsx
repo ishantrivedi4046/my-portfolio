@@ -10,7 +10,7 @@ import github from "../../../../public/github.svg";
 import instagram from "../../../../public/instagram.svg";
 import linkedIn from "../../../../public/linkedin.svg";
 import npm from "../../../../public/npm.svg";
-import myPic from "../../../../public/potfolio.png";
+import myPic from "../../../../public/potfolio.webp";
 import sendEmail from "../../../../public/send-email.svg";
 
 const Contact = () => {

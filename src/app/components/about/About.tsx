@@ -5,7 +5,7 @@ import Modal from "@/shared-resources/components/common/Modal";
 import Image from "next/image";
 import { useState } from "react";
 import close from "../../../../public/close.svg";
-import myPic from "../../../../public/potfolio.png";
+import myPic from "../../../../public/potfolio.webp";
 import mySign from "../../../../public/sign.png";
 
 const About = () => {
