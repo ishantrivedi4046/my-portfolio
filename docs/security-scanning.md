@@ -44,9 +44,11 @@ Security → Run workflow; restore schedules and investigate quota/token failure
    Confirm hosted data/snippet settings before the first scan. CLI scanning runs
    in the runner; authentication and findings metadata still reach Semgrep.
    Do not assume disabling AI eliminates every source-snippet upload.
-4. Generate an **Agent (CI)** token and save it only as the repository Actions
-   secret `SEMGREP_APP_TOKEN`. The token is never available to the install/build
-   job or policy-script steps. No repository scripts execute in the scanner step.
+4. Generate an **Agent (CI)** token and save it as the repository Actions
+   secret `SEMGREP_APP_TOKEN`. Save a second Agent (CI) token under the same name as
+   a **Dependabot** secret, so each can be revoked separately. Neither token is
+   available to the install/build job or policy-script steps. No repository scripts
+   execute in the scanner step.
 5. Merge only after all security/application/report checks pass. All actionable
    security severities block both protected branches; informational inventory notes
    remain visible. Missing authentication, incomplete coverage, failed reporting
@@ -73,17 +75,28 @@ SARIF reports, retained as GitHub artifacts for three days and uploaded to GitHu
 Security by separate publishing jobs. The publishing jobs never check out or
 execute repository/artifact code, verify the scanned commit/ref matches the run,
 and alone receive security-event write permission. They run even when a severity
-gate fails, so blocked findings remain visible. Fork/bot publishing is skipped;
-the trusted replacement PR supplies authenticated scanning and reporting. SARIF
+gate fails, so blocked findings remain visible. Dependabot PRs publish like any other
+same-repository PR. Fork publishing is skipped; the trusted replacement PR supplies
+authenticated scanning and reporting. SARIF
 may include source context from this public repository. No Gitleaks/raw secret
 reports or Semgrep raw JSON reports are published as artifacts.
 
-## Fork and Dependabot pull requests
+## Dependabot pull requests
 
-GitHub withholds the Actions secret from forks and ordinarily from Dependabot
-PRs. These PRs still run Gitleaks, workflow checks and application validation.
-The required Semgrep jobs **fail**, rather than reporting missing coverage as a
-successful or skipped check.
+GitHub gives Dependabot runs only the repository's Dependabot secrets. With
+`SEMGREP_APP_TOKEN` saved there, these PRs run every required check and publish their
+reports without a replacement PR. If the Semgrep jobs report that the token is
+unavailable, restore that Dependabot secret.
+
+Review the exact patch before merging, especially for Action updates. Merge one PR at
+a time, then comment `@dependabot rebase` on the next one so it is tested against the
+new develop.
+
+## Fork pull requests
+
+GitHub withholds secrets from forks. These PRs still run Gitleaks, workflow checks
+and application validation. The required Semgrep jobs **fail**, rather than reporting
+missing coverage as a successful or skipped check.
 
 The maintainer reviews the exact patch, especially workflows, scanner configs,
 exception records and scripts; transfers it to a same-repository branch; and opens

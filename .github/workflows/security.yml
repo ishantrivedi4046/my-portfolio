@@ -57,7 +57,7 @@ jobs:
           SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
         run: |
           if [ -z "$SEMGREP_APP_TOKEN" ]; then
-            echo '::error::Semgrep token unavailable. Fork/bot PRs require a maintainer-reviewed same-repository replacement PR; see docs/security-scanning.md.'
+            echo '::error::Semgrep token unavailable. Dependabot PRs need it saved as a Dependabot secret; fork PRs need a maintainer-reviewed same-repository replacement PR. See docs/security-scanning.md.'
             exit 1
           fi
       - name: Prepare scan metadata
@@ -125,9 +125,11 @@ jobs:
   publish:
     name: security-reporting-${{ matrix.product }}
     needs: [semgrep, workflows]
-    # Fork/bot jobs have restricted tokens; their trusted replacement PR publishes.
+    # Fork jobs have restricted tokens; their trusted replacement PR publishes.
+    # Dependabot branches live in this repository. Skipping them would leave the
+    # required security-reporting checks unresolved, so those PRs could never merge.
     if: >-
-      always() && github.actor != 'dependabot[bot]' &&
+      always() &&
       (github.event_name != 'pull_request' ||
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
