@@ -142,8 +142,8 @@ per ecosystem bound the backlog. A seven-day cooldown applies to routine version
 The configuration is installed on default develop, so version-update automation
 is eligible there now; native alerts/security-fix proposals remain active too.
 Only compatible development-tool updates are grouped; major upgrades stay separate.
-Major versions of ESLint, TypeScript and `@types/node` are skipped until the reasons
-noted in `.github/dependabot.yml` no longer apply.
+Major versions of the packages under `ignore` in `.github/dependabot.yml` are skipped
+until the reasons noted there no longer apply.
 
 GitHub security-fix PRs target the repository default branch, which is now
 develop. The seven existing master-bound security PRs were retargeted to develop.

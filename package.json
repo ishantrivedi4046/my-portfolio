@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "classnames": "^2.5.1",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-modal": "3.16.3",
@@ -23,14 +23,14 @@
     "swiper": "14.5.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.1",
     "@types/node": "^22",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19",
     "@types/react-modal": "^3.16.3",
     "autoprefixer": "^10.0.1",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "postcss": "^8",
     "sass": "^1.70.0",
     "tailwindcss": "^3.3.0",
