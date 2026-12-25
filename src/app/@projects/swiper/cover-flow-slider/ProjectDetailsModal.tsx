@@ -51,9 +51,9 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
             loop
             width={"100%"}
           />
-        ) : (
+        ) : banner ? (
           <Image src={banner} alt="banner" />
-        )}
+        ) : null}
         <div className="flex flex-col justify-center items-center pt-16">
           <div className="text-5xl font-medium flex">{title}</div>
           <div className="text-gray-500 mt-6 w-[80%] text-center">{desc}</div>

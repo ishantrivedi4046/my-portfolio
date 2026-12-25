@@ -1,4 +1,3 @@
-import { uniqueId } from "lodash";
 import React from "react";
 import "./animatedLinkStyles.scss";
 
@@ -8,8 +7,8 @@ interface AnimatedLinkTextProps {
 const AnimatedLinkText: React.FC<AnimatedLinkTextProps> = ({ title }) => {
   return (
     <div className="animated-link" data-text={title}>
-      {title.split("").map((ch) => (
-        <span key={uniqueId()}>{ch}</span>
+      {title.split("").map((ch, index) => (
+        <span key={`${index}-${ch}`}>{ch}</span>
       ))}
     </div>
   );

@@ -7,6 +7,7 @@ import { EXPERTISE_ROW_ONE, EXPERTISE_ROW_TWO } from "./constant";
 const ExpertiseScroller = () => {
   useEffect(() => {
     const scrollers = document.querySelectorAll(".scroller");
+    const duplicates: Element[] = [];
     scrollers.forEach((scroller) => {
       // Make an array from the elements within `.scroller-inner`
       const scrollerInner = scroller.querySelector(".scroller__inner");
@@ -16,11 +17,14 @@ const ExpertiseScroller = () => {
       // add aria-hidden to it
       // add it into the `.scroller-inner`
       scrollerContent.forEach((item) => {
-        const duplicatedItem: any = item.cloneNode(true);
-        duplicatedItem?.setAttribute?.("aria-hidden", true);
+        const duplicatedItem = item.cloneNode(true) as Element;
+        duplicatedItem.setAttribute("aria-hidden", "true");
+        duplicates.push(duplicatedItem);
         scrollerInner?.appendChild(duplicatedItem);
       });
     });
+    // React Strict Mode remounts effects; never accumulate duplicate scroll items.
+    return () => duplicates.forEach((item) => item.remove());
   }, []);
 
   return (

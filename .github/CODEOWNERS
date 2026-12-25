@@ -1,0 +1,21 @@
+# Ownership requests review; it does not enforce independent approval for a solo owner.
+/.github/ @ishantrivedi4046
+/.gitleaks.toml @ishantrivedi4046
+/.semgrepignore @ishantrivedi4046
+/security/ @ishantrivedi4046
+/scripts/security/ @ishantrivedi4046
+/SECURITY.md @ishantrivedi4046
+/docs/security-scanning.md @ishantrivedi4046
+# The field guide explains configuration; the debt inventory records review decisions.
+/docs/security-configuration-guide.md @ishantrivedi4046
+/docs/security-dependency-debt.md @ishantrivedi4046
+
+# Release requirements must stay aligned with the actual protected-branch setup.
+/RELEASE_PENDING.md @ishantrivedi4046
+
+# Dependency resolution and validation policy are security-sensitive.
+/package.json @ishantrivedi4046
+/package-lock.json @ishantrivedi4046
+/eslint.config.mjs @ishantrivedi4046
+/playwright.config.ts @ishantrivedi4046
+/tests/browser/ @ishantrivedi4046

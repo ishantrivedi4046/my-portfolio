@@ -1,8 +1,9 @@
+import type { ImageProps } from "next/image";
 import { ReactNode } from "react";
 
 export interface DetailsComponentConfig {
   videoUrl?: string;
-  banner?: any;
+  banner?: ImageProps["src"];
   title: string;
   desc: string;
   features: Array<string>;
