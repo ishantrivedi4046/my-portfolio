@@ -57,7 +57,7 @@ jobs:
           SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
         run: |
           if [ -z "$SEMGREP_APP_TOKEN" ]; then
-            echo '::error::Semgrep token unavailable. Fork/bot PRs require a maintainer-reviewed same-repository replacement PR; see docs/security-scanning.md.'
+            echo '::error::Semgrep token unavailable. Dependabot PRs need it saved as a Dependabot secret; fork PRs need a maintainer-reviewed same-repository replacement PR. See docs/security-scanning.md.'
             exit 1
           fi
       - name: Prepare scan metadata
@@ -99,7 +99,7 @@ jobs:
             --env GITHUB_SERVER_URL --env GITHUB_RUN_ID \
             "$SEMGREP_IMAGE" semgrep ci "$SCAN_ARGUMENT" "$@" \
             --no-suppress-errors --disable-nosem --json-output /reports/semgrep-results.json --sarif-output /reports/results.sarif
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Node 24 runs TypeScript tooling directly, without installing npm packages.
           node-version: '24'
@@ -125,9 +125,11 @@ jobs:
   publish:
     name: security-reporting-${{ matrix.product }}
     needs: [semgrep, workflows]
-    # Fork/bot jobs have restricted tokens; their trusted replacement PR publishes.
+    # Fork jobs have restricted tokens; their trusted replacement PR publishes.
+    # Dependabot branches live in this repository. Skipping them would leave the
+    # required security-reporting checks unresolved, so those PRs could never merge.
     if: >-
-      always() && github.actor != 'dependabot[bot]' &&
+      always() &&
       (github.event_name != 'pull_request' ||
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
@@ -169,7 +171,7 @@ jobs:
           PY
       - name: Publish findings to GitHub Security
         # This uses the SARIF uploader only; it does not add the CodeQL scanner.
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: reports/results.sarif
           category: ${{ matrix.product }}
@@ -238,7 +240,7 @@ jobs:
       - name: Audit workflow security
         # JSON supplies exact fingerprints. Tool/collection failures still fail this step.
         run: '"$RUNNER_TEMP/zizmor" --offline --no-config --no-ignores --strict-collection --persona auditor --no-exit-codes --format json-v1 --collect=all -- . > "$RUNNER_TEMP/zizmor.json"'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           package-manager-cache: false

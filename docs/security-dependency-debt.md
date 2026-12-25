@@ -72,7 +72,7 @@ including four workflow recommendations; GitHub had no open secret alerts.
   passed audit, lint, both type checks, build and applicable desktop/mobile browser tests.
 - The signed-in Vercel dashboard verified Preview Ready for the same head and
   Node 24 selected by package engines over the project default Node 26. CI validates Node 22.
-  Production remains master at `3a11c4e`; promotion is deferred.
+  Promoted to production through PR #33 on 2026-12-25.
 - Protected preview rendering, keyboard dialog dismissal and responsive layout were
   checked in Safari. Unauthenticated remote Playwright reaches Vercel login; protection
   was retained. The complete automated interaction suite passed locally and in CI.
@@ -88,4 +88,7 @@ PR #15 proposes ESLint 10, which the current React/import/accessibility plugin
 peer ranges do not support. Both proposals were rejected without changing the
 patched develop versions. CI now explicitly validates the complete peer tree:
 a successful install/build with peer warnings is insufficient. Dependabot and
-security advisory monitoring remain enabled; no versions or alerts are ignored.
+security advisory monitoring remain enabled, and no alerts are ignored.
+
+Since 2026-12-25, `.github/dependabot.yml` skips major version updates of ESLint,
+TypeScript, Tailwind CSS and `@types/node`, because each weekly run proposed them again.

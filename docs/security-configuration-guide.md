@@ -142,12 +142,14 @@ per ecosystem bound the backlog. A seven-day cooldown applies to routine version
 The configuration is installed on default develop, so version-update automation
 is eligible there now; native alerts/security-fix proposals remain active too.
 Only compatible development-tool updates are grouped; major upgrades stay separate.
+Major versions of the packages under `ignore` in `.github/dependabot.yml` are skipped
+until the reasons noted there no longer apply.
 
 GitHub security-fix PRs target the repository default branch, which is now
 develop. The seven existing master-bound security PRs were retargeted to develop.
-Bot PRs still need authenticated scan coverage through the documented trusted
-replacement process before merge. The master promotion guard blocks direct
-bot/feature promotion.
+Dependabot PRs get authenticated scan coverage from the Dependabot secret
+`SEMGREP_APP_TOKEN`; fork PRs still need the documented trusted replacement process.
+The master promotion guard blocks direct bot/feature promotion.
 See [GitHub's branch-targeting documentation](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/customizing-dependabot-prs).
 
 After reviewing GitHub findings, fix them through feature/dependency PRs into
