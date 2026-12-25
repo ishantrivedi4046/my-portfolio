@@ -133,6 +133,17 @@ package/version/advisory identities rather than assuming counts must match.
 | `.gitleaks.toml` | Extends the standard secret rules without global allowlists |
 | `CODEOWNERS` | Requests owner review of security configuration; cannot guarantee independent review for a solo owner |
 
+## Site security headers
+
+`next.config.mjs` sends the security headers on every response. The content policy
+allows only the site's own files and the S3 address of the project videos. Add any
+new outside address there first (videos, fonts, analytics, embeds), or browsers
+will block it. `tests/browser/security-headers.spec.ts` fails when the page needs
+something the policy blocks.
+
+Scripts keep `'unsafe-inline'` because static pages can't use nonces. The policy
+also blocks the Vercel toolbar on preview deployments, which visitors never see.
+
 ## Dependabot and maintenance
 
 Routine npm and Actions version-update PRs target develop. npm updates use the root

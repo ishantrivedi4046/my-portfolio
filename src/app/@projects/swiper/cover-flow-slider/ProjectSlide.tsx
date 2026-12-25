@@ -1,6 +1,7 @@
 import cx from "classnames";
 import Image from "next/image";
 import { useState } from "react";
+import { useSwiper } from "swiper/react";
 import zoomDarkIcon from "../../../../../public/zoom-out-map.svg";
 import zoomLightIcon from "../../../../../public/zoom-white.png";
 import ProjectDetailsModal from "./ProjectDetailsModal";
@@ -8,16 +9,19 @@ import { CoverFlowSlideType } from "./types";
 
 interface SlideProps extends CoverFlowSlideType {
   activeSlide: boolean;
+  index: number;
 }
 
 const Slide = ({
   backgroundGradiant,
   summary,
   activeSlide,
+  index,
   details,
   imageContainerClassNames,
   zoomIconTheme = "dark",
 }: SlideProps) => {
+  const swiper = useSwiper();
   const [allowZoom, setAllowZoom] = useState<boolean>(false);
   const [showDetailedProject, setShowDetailedProject] =
     useState<boolean>(false);
@@ -51,15 +55,22 @@ const Slide = ({
           onMouseEnter={() => setAllowZoom(true)}
           onMouseLeave={() => setAllowZoom(false)}
         >
-          <Image
+          <button
+            type="button"
+            aria-label={`Open details for ${details.title}`}
             onClick={handleShowDetailedProject}
-            src={zoomIconTheme === "dark" ? zoomDarkIcon : zoomLightIcon}
-            alt={"zoom"}
+            // Tab can reach a slide off to the side, so bring it to the middle.
+            onFocus={() => swiper.slideTo(index)}
             className={cx(
-              "absolute right-10 top-10 z-20 opacity-0 transition-opacity duration-250 ease-in-out",
-              { "opacity-100 text-white": allowZoom && activeSlide }
+              "absolute right-10 top-10 z-20 opacity-0 transition-opacity duration-250 ease-in-out focus-visible:opacity-100",
+              { "opacity-100": allowZoom && activeSlide }
             )}
-          />
+          >
+            <Image
+              src={zoomIconTheme === "dark" ? zoomDarkIcon : zoomLightIcon}
+              alt=""
+            />
+          </button>
           {summary}
         </div>
       </div>

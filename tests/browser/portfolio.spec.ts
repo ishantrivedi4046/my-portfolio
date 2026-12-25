@@ -17,7 +17,7 @@ test('portfolio survives direct load, refresh, responsive sliders and media', as
     await expect(slider.locator('.swiper-pagination-bullet').nth(1)).toHaveClass(/swiper-pagination-bullet-active/);
     const active = slider.locator('.swiper-slide-active');
     await active.hover();
-    await active.getByAltText('zoom').click();
+    await active.getByRole('button', { name: /^Open details/ }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('dialog').getByText('Tech Stack', { exact: true })).toBeVisible();
     await page.keyboard.press('Escape');

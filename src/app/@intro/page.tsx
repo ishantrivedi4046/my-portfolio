@@ -1,5 +1,5 @@
 import Image from "next/image";
-import myPic from "../../../public/potfolio.png";
+import myPic from "../../../public/potfolio.webp";
 
 const page = () => {
   return (
