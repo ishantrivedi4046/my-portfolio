@@ -28,7 +28,9 @@ const RootLayout = ({
   projects: React.ReactNode;
 }>) => {
   return (
-    <html lang="en" className="scroll-smooth">
+    // Unless html sets its own overflow, browsers apply body's to the window instead,
+    // and keyboard focus can then scroll the page sideways.
+    <html lang="en" className="scroll-smooth overflow-x-hidden">
       <body
         className={cx(
           INTER.className,
